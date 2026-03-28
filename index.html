@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Site</title>
+</head>
+<body>
+    <h1>Жаңалықтар</h1>
+    <div id="news"></div>
+
+    <script>
+        fetch('http://localhost:3000/news')
+            .then(res => res.json())
+            .then(data => {
+                const div = document.getElementById('news');
+                data.forEach(n => {
+                    div.innerHTML += `<h3>${n.title}</h3><p>${n.content}</p>`;
+                });
+            });
+    </script>
+</body>
+</html>
